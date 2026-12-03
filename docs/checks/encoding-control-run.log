@@ -1,0 +1,11 @@
+# encoding_control
+command    : python C:\tmp\push2999b\tools\encoding_control.py
+cwd        : C:\tmp\push2999b
+python     : 3.11.9
+started    : 2026-12-03T21:09:31
+exit_code  : 0
+SUMMARY    : RESULT: PASS
+---- stdout ----
+[STEP A] old-pair reproduced bug: True
+[STEP B] fixed negative_check: True -> NEGATIVE RESULT: PASS
+RESULT: PASS

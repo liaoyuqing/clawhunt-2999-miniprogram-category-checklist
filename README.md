@@ -11,6 +11,7 @@
 | `tools/build_pdf.py` | Markdown → PDF 生成脚本（可复现） |
 | `tools/check_checklist.py` | 把 3 条 AC 变成断言的机检脚本，末行 `RESULT: PASS/FAIL` |
 | `tools/negative_check.py` | 反向对照：故意改坏 → 对应 AC 变红 → 还原全绿 |
+| `tools/encoding_control.py` | 编码反向验证：旧写法在 cp936 下必崩 UnicodeDecodeError，新写法同条件必 PASS |
 | `tools/run_checks.py` | 一键跑全部检查/构建并把真实输出落 `docs/checks/` |
 | `docs/checks/*.log` | 真实运行日志（命令、cwd、exit_code、末行 SUMMARY） |
 | `docs/checks/pdf-page-*.png` | PDF 成品逐页渲染图（人工核对用） |
@@ -45,9 +46,18 @@ python tools/build_pdf.py
 预期末行：`built: .../checklist.pdf <n> bytes`。
 
 ```
+python tools/encoding_control.py
+```
+预期末行：`RESULT: PASS`，旧写法在 cp936 下复现 `UnicodeDecodeError`，新写法同条件输出 `NEGATIVE RESULT: PASS`。
+
+```
 python tools/run_checks.py
 ```
 一键复算上面全部步骤并把真实输出写入 `docs/checks/`，末行 `ALL DONE exit=0`。
+
+## Windows 编码健壮性
+
+本仓库所有脚本对子进程统一用 `encoding="utf-8", errors="replace", env` 注入 `PYTHONIOENCODING=utf-8`，并对 `stdout/stderr` 做 `None` 兜底；每个脚本入口在 `__main__` 里用 `sys.stdout.reconfigure(encoding="utf-8", errors="replace")`。这样即便在简体中文 Windows 的 cp936 控制台、且 `PYTHONIOENCODING` 未设时，父进程按 utf-8 解码子进程输出也不会抛 `UnicodeDecodeError`。`tools/encoding_control.py` 与 `docs/checks/encoding-control.log` 给出旧写法必崩、新写法必过的对照实证。
 
 ## 三条 AC 如何被机器断言
 

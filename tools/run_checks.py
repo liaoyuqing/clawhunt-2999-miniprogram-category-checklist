@@ -6,6 +6,7 @@ docs/checks/*.log. Each log records: command, cwd, python version, start time,
 exit_code, full stdout/stderr, and the last non-empty line as SUMMARY.
 """
 import datetime
+import os
 import platform
 import re
 import subprocess
@@ -19,7 +20,11 @@ CHECKS.mkdir(parents=True, exist_ok=True)
 
 def run_step(name, argv, log_name):
     started = datetime.datetime.now().isoformat(timespec="seconds")
-    proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8")
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    proc = subprocess.run(
+        argv, cwd=str(ROOT), capture_output=True, text=True,
+        encoding="utf-8", errors="replace", env=env,
+    )
     out = proc.stdout or ""
     err = proc.stderr or ""
     lines = [l for l in (out + "\n" + err).splitlines() if l.strip()]
@@ -72,6 +77,7 @@ def forbidden_scan():
         ROOT / "tools" / "build_pdf.py",
         ROOT / "tools" / "check_checklist.py",
         ROOT / "tools" / "negative_check.py",
+        ROOT / "tools" / "encoding_control.py",
     ]  # run_checks.py itself is excluded: it holds the forbidden-word literal list
     rows = []
     total = 0
@@ -127,6 +133,7 @@ def main():
     rc |= run_step("build_pdf", [sys.executable, str(ROOT / "tools" / "build_pdf.py")], "build-pdf.log")
     rc |= run_step("check_checklist", [sys.executable, str(ROOT / "tools" / "check_checklist.py")], "check-checklist.log")
     rc |= run_step("negative_check", [sys.executable, str(ROOT / "tools" / "negative_check.py")], "negative-check.log")
+    rc |= run_step("encoding_control", [sys.executable, str(ROOT / "tools" / "encoding_control.py")], "encoding-control-run.log")
     doc_stats()
     ac_states()
     rc |= forbidden_scan()
@@ -135,4 +142,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

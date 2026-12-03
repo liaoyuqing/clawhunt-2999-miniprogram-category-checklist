@@ -1,0 +1,49 @@
+# encoding-control
+condition : STEP A child forced to cp936 stdout (PYTHONIOENCODING=cp936),
+            STEP B PYTHONIOENCODING unset; both are the conditions under which
+            the pre-fix scripts crash and the fixed scripts must pass.
+
+[STEP A] PRE-FIX pair (old negative_check + old check_checklist)
+exit_code : 1
+saw_encoding_error : True
+VERDICT   : EXPECTED FAIL (bug reproduced)
+---- stdout ----
+== negative controls (each mutation must turn the AC red) ==
+---- stderr ----
+Exception in thread Thread-1 (_readerthread):
+Traceback (most recent call last):
+  File "D:\ai\ComfyUI-aki-v1.7\python\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "D:\ai\ComfyUI-aki-v1.7\python\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\ai\ComfyUI-aki-v1.7\python\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd4 in position 226: invalid continuation byte
+Traceback (most recent call last):
+  File "E:\Temp\tmp46uwriqb\old_neg.py", line 116, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\Temp\tmp46uwriqb\old_neg.py", line 96, in main
+    rc, output = run_checker(tmp)
+                 ^^^^^^^^^^^^^^^^
+  File "E:\Temp\tmp46uwriqb\old_neg.py", line 34, in run_checker
+    return out.returncode, out.stdout + out.stderr
+                           ~~~~~~~~~~~^~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+
+[STEP B] FIXED tools/negative_check.py
+exit_code : 0
+SUMMARY   : NEGATIVE RESULT: PASS
+VERDICT   : EXPECTED PASS
+---- stdout ----
+== negative controls (each mutation must turn the AC red) ==
+[AC1] mutated result='RESULT: FAIL' exit=1 -> OK(red)
+[AC2] mutated result='RESULT: FAIL' exit=1 -> OK(red)
+[AC3] mutated result='RESULT: FAIL' exit=1 -> OK(red)
+[restore] original result='RESULT: PASS' exit=0 -> OK(green)
+
+NEGATIVE RESULT: PASS
+
+RESULT: PASS

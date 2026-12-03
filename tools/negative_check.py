@@ -12,6 +12,7 @@ asserts the full check returns green again.
   mutation 3: delete the course fallback items    -> AC3 must FAIL
   restore   : original checklist.md               -> RESULT: PASS
 """
+import os
 import re
 import subprocess
 import sys
@@ -24,13 +25,16 @@ CHECKER = ROOT / "tools" / "check_checklist.py"
 
 
 def run_checker(path):
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     out = subprocess.run(
         [sys.executable, str(CHECKER), str(path)],
         capture_output=True,
         text=True,
         encoding="utf-8",
+        errors="replace",
+        env=env,
     )
-    return out.returncode, out.stdout + out.stderr
+    return out.returncode, (out.stdout or "") + (out.stderr or "")
 
 
 def last_result(output):
@@ -112,4 +116,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

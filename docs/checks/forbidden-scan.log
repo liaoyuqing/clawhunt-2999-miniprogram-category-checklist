@@ -3,6 +3,7 @@ README.md                    hits=0
 build_pdf.py                 hits=0 
 check_checklist.py           hits=0 
 negative_check.py            hits=0 
+encoding_control.py          hits=0 
 TOTAL forbidden_hits = 0
 TOTAL forty_hex_sha_files = 0
 RESULT: PASS

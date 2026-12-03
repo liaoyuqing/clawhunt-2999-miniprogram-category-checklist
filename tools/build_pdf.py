@@ -8,6 +8,7 @@ without any external font file. Tables, headings, lists and blockquotes in
 the Markdown are converted to flowables.
 """
 import re
+import sys
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -152,4 +153,7 @@ def build():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     build()
