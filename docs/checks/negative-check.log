@@ -1,0 +1,15 @@
+# negative_check
+command    : python C:\tmp\v2999\tools\negative_check.py
+cwd        : C:\tmp\v2999
+python     : 3.11.9
+started    : 2026-12-03T20:23:45
+exit_code  : 0
+SUMMARY    : NEGATIVE RESULT: PASS
+---- stdout ----
+== negative controls (each mutation must turn the AC red) ==
+[AC1] mutated result='RESULT: FAIL' exit=1 -> OK(red)
+[AC2] mutated result='RESULT: FAIL' exit=1 -> OK(red)
+[AC3] mutated result='RESULT: FAIL' exit=1 -> OK(red)
+[restore] original result='RESULT: PASS' exit=0 -> OK(green)
+
+NEGATIVE RESULT: PASS

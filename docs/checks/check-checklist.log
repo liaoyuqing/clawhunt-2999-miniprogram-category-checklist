@@ -1,0 +1,16 @@
+# check_checklist
+command    : python C:\tmp\v2999\tools\check_checklist.py
+cwd        : C:\tmp\v2999
+python     : 3.11.9
+started    : 2026-12-03T20:23:45
+exit_code  : 0
+SUMMARY    : RESULT: PASS
+---- stdout ----
+== AC1 ==
+AC1 categories=5 with_category=5 with_license=5
+== AC2 ==
+AC2 ugc_verdicts=5 empty=0
+== AC3 ==
+AC3 audio_fallback=3 course_fallback=3
+
+RESULT: PASS

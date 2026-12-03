@@ -1,0 +1,9 @@
+AC | status_item | expected | measured | evidence_file
+AC1 | categories | 5 | 5 | docs/checks/check-checklist.log
+AC1 | with_category | 5 | 5 | docs/checks/check-checklist.log
+AC1 | with_license | 5 | 5 | docs/checks/check-checklist.log
+AC2 | ugc_verdicts | 5 | 5 | docs/checks/check-checklist.log
+AC2 | empty | 0 | 0 | docs/checks/check-checklist.log
+AC3 | audio_fallback | >=2 | 3 | docs/checks/check-checklist.log
+AC3 | course_fallback | >=2 | 3 | docs/checks/check-checklist.log
+ALL | overall | PASS | PASS | docs/checks/check-checklist.log
